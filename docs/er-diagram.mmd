@@ -1,0 +1,24 @@
+erDiagram
+  USERS ||--o{ TRANSACTIONS : owns
+  USERS o|--o{ TRANSACTIONS : counterparty
+  USERS {
+    INTEGER id PK
+    TEXT name
+    TEXT email UK
+    TEXT password_hash
+    TEXT role
+    REAL balance
+    TEXT status
+    TEXT created_at
+  }
+  TRANSACTIONS {
+    INTEGER id PK
+    TEXT txn_id UK
+    INTEGER user_id FK
+    INTEGER counterparty_id FK
+    TEXT txn_type
+    REAL amount
+    TEXT status
+    TEXT description
+    TEXT created_at
+  }

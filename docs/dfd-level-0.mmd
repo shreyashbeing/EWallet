@@ -1,0 +1,7 @@
+flowchart LR
+  U[Registered User] -->|Login, wallet actions, queries| S((E-Wallet Management System))
+  S -->|Balance, status, history, receipt| U
+  A[Administrator] -->|Admin login, user controls, reports| S
+  S -->|Statistics, user list, transaction report| A
+  S <--> D1[(Users Database)]
+  S <--> D2[(Transactions Database)]

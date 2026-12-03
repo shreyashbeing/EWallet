@@ -1,0 +1,16 @@
+flowchart LR
+  V([Visitor]) --> UC1((Register))
+  V --> UC2((Login))
+  U([Registered User]) --> UC2
+  U --> UC3((View dashboard))
+  U --> UC4((Add money))
+  U --> UC5((Send money))
+  U --> UC6((Withdraw))
+  U --> UC7((Search transactions))
+  U --> UC8((Download receipt))
+  U --> UC9((Manage profile))
+  U --> UC10((Change password))
+  A([Administrator]) --> UC2
+  A --> UC11((View statistics))
+  A --> UC12((Manage user status))
+  A --> UC13((Monitor transactions))

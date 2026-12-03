@@ -1,0 +1,17 @@
+flowchart TB
+  U[User] --> P1((1.0 Authentication))
+  A[Admin] --> P1
+  P1 <--> D1[(D1 Users)]
+  U --> P2((2.0 Wallet Operations))
+  P2 <--> D1
+  P2 --> P3((3.0 Transaction Management))
+  P3 <--> D2[(D2 Transactions)]
+  U --> P3
+  U --> P4((4.0 Profile Management))
+  P4 <--> D1
+  A --> P5((5.0 Administration))
+  P5 <--> D1
+  P5 <--> D2
+  P2 --> U
+  P3 --> U
+  P5 --> A

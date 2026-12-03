@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode=='register' else 'Sign in' }} · NovaWallet{% endblock %}
+{% block auth_content %}
+<div class="auth-card"><div class="auth-illustration"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="auth-art"><div class="art-chip"><i data-lucide="wallet"></i></div><div class="art-lines"><span></span><span></span><span></span></div><div class="art-caption">Your money,<br><b>beautifully managed.</b></div></div></div>
+<div class="auth-form"><span class="eyebrow">WELCOME TO NOVAWALLET</span><h1>{{ 'Create your account' if mode=='register' else 'Welcome back' }}</h1><p class="muted">{{ 'Start managing your money in one simple place.' if mode=='register' else 'Sign in to continue to your wallet.' }}</p>
+<form method="post">
+{% if mode=='register' %}<label>Full name</label><div class="input-wrap"><i data-lucide="user"></i><input name="name" placeholder="e.g. Alex Morgan" required minlength="2"></div>{% endif %}
+<label>Email address</label><div class="input-wrap"><i data-lucide="mail"></i><input name="email" type="email" placeholder="you@example.com" required></div>
+<label>Password</label><div class="input-wrap"><i data-lucide="lock"></i><input name="password" type="password" placeholder="{{ 'At least 8 characters' if mode=='register' else 'Enter your password' }}" required {% if mode=='register' %}minlength="8"{% endif %}></div>
+<button class="btn btn-primary btn-full" type="submit">{{ 'Create account' if mode=='register' else 'Sign in to wallet' }} <i data-lucide="arrow-right"></i></button>
+</form>
+{% if mode=='login' %}<div class="demo-box"><strong>Demo access</strong><span>User: user@demo.com / user123</span><span>Admin: admin@demo.com / admin123</span></div>{% endif %}
+<div class="auth-switch">{{ 'Already have an account?' if mode=='register' else "Don't have an account?" }} <a href="{{ url_for('login' if mode=='register' else 'register') }}">{{ 'Sign in' if mode=='register' else 'Create one' }}</a></div>
+</div></div>
+{% endblock %}

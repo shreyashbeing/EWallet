@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}NovaWallet{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+{% if session.get('user_id') %}
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark"><i data-lucide="wallet"></i></span><span>nova<span class="brand-light">wallet</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    {% if session.get('role') == 'admin' %}
+      <a class="nav-link {% if request.endpoint=='admin_dashboard' %}active{% endif %}" href="{{ url_for('admin_dashboard') }}"><i data-lucide="layout-dashboard"></i> Overview</a>
+      <a class="nav-link {% if request.endpoint=='admin_transactions' %}active{% endif %}" href="{{ url_for('admin_transactions') }}"><i data-lucide="arrow-left-right"></i> Transactions</a>
+    {% else %}
+      <a class="nav-link {% if request.endpoint=='dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><i data-lucide="layout-dashboard"></i> Overview</a>
+      <a class="nav-link {% if request.endpoint=='send_money' %}active{% endif %}" href="{{ url_for('send_money') }}"><i data-lucide="send"></i> Send money</a>
+      <a class="nav-link {% if request.endpoint=='withdraw' %}active{% endif %}" href="{{ url_for('withdraw') }}"><i data-lucide="arrow-down-to-line"></i> Withdraw</a>
+      <a class="nav-link {% if request.endpoint=='transactions' %}active{% endif %}" href="{{ url_for('transactions') }}"><i data-lucide="history"></i> Transactions</a>
+      <div class="side-label side-gap">ACCOUNT</div>
+      <a class="nav-link {% if request.endpoint=='profile' %}active{% endif %}" href="{{ url_for('profile') }}"><i data-lucide="user-round"></i> My profile</a>
+    {% endif %}
+    <div class="sidebar-bottom"><div class="help-card"><span class="help-icon"><i data-lucide="shield-check"></i></span><strong>Safe & secure</strong><p>Your demo wallet is protected with password hashing.</p></div><a class="nav-link logout" href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Sign out</a></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Open menu"><i data-lucide="menu"></i></button><div class="breadcrumb">Workspace <span>/</span> {% block crumb %}Overview{% endblock %}</div><div class="top-user"><div class="avatar">{{ session.get('name','U')[0]|upper }}</div><div><strong>{{ session.get('name') }}</strong><small>{{ 'Administrator' if session.get('role')=='admin' else 'Personal account' }}</small></div></div></header>
+    <section class="page-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}<button onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>{% endif %}{% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+    <footer class="footer">© {{ current_year }} NovaWallet · Educational prototype · Simulated transactions only</footer>
+  </main>
+</div>
+{% else %}
+<div class="auth-wrap"><div class="auth-brand"><a class="brand" href="{{ url_for('login') }}"><span class="brand-mark"><i data-lucide="wallet"></i></span><span>nova<span class="brand-light">wallet</span></span></a><span class="secure-pill"><i data-lucide="lock-keyhole"></i> Secure demo environment</span></div>{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="auth-flashes">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}{% block auth_content %}{% endblock %}<div class="auth-foot">© {{ current_year }} NovaWallet · This is a simulated wallet</div></div>
+{% endif %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script>if(window.lucide) lucide.createIcons();</script>
+</body></html>
