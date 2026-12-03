@@ -365,6 +365,7 @@ def admin_transactions():
     conn.close()
     return render_template("admin_transactions.html", rows=rows)
 
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
